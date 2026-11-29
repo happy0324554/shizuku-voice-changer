@@ -20,20 +20,11 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-          cache: gradle
 
-      - name: Accept Android SDK Licenses
+      - name: Setup Gradle 8.5 Wrapper
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
-
-      - name: Grant Execute Permission for Gradlew
-        run: |
-          if [ -f "./gradlew" ]; then
-            chmod +x gradlew
-          else
-            gradle wrapper
-            chmod +x gradlew
-          fi
+          gradle wrapper --gradle-version 8.5 --distribution-type bin
+          chmod +x gradlew
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug --stacktrace
