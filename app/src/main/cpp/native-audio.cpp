@@ -1,10 +1,14 @@
-#jni headers & AAudio low-latency engine implementation
+// jni headers & AAudio low-latency engine implementation
 #include <jni.h>
 #include <string>
 #include <android/log.h>
 #include <aaudio/AAudio.h>
 #include <vector>
 #include <cmath>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
 
 #define LOG_TAG "NativeAudioEngine"
 #define LOGI(...) __android_log_print(ANDROID_LOG_INFO, LOG_TAG, __VA_ARGS__)
